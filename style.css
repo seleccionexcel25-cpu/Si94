@@ -1,0 +1,94 @@
+:root {
+    --primary-color: #f08080; /* Color del sobre */
+    --secondary-color: #f4978e;
+    --paper-color: #ffffff;
+    --bg-color: #ffdab9;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: var(--bg-color);
+    font-family: 'Arial', sans-serif;
+}
+
+.envelope-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: var(--primary-color);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Solapa del sobre */
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    border-top: 130px solid var(--secondary-color);
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    transform-origin: top;
+    transition: all 0.5s ease-in-out;
+}
+
+/* Cuerpo del sobre */
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-bottom: 100px solid var(--secondary-color);
+    border-left: 150px solid var(--primary-color);
+    border-right: 150px solid var(--primary-color);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* La carta */
+.card {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 280px;
+    height: 180px;
+    background: var(--paper-color);
+    z-index: 1;
+    transition: all 0.5s ease-in-out;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0px -5px 15px rgba(0,0,0,0.1);
+}
+
+.text {
+    color: #444;
+    font-size: 14px;
+    text-align: center;
+}
+
+.signature {
+    margin-top: 20px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* Animación de apertura */
+.envelope-wrapper:hover .card {
+    transform: translateY(-100px); /* Sube la carta */
+}
+
+.envelope-wrapper:hover .envelope::before {
+    transform: rotateX(180deg); /* Abre la tapa */
+    z-index: 0;
+}
